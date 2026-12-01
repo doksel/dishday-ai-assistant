@@ -1,3 +1,5 @@
+from pydantic import BaseModel
+
 # FUNCTIONS
 
 def format_recipe_name(name: str) -> str:
@@ -23,3 +25,34 @@ def get_user_name(user_id: int) -> str | None:
         return "Andrii"
 
     return None
+
+# CLASSES
+
+class Recipe:
+
+    def __init__(
+        self,
+        name: str,
+        calories: int,
+        protein: float
+    ):
+        self.name = name
+        self.calories = calories
+        self.protein = protein
+
+    def get_info(self) -> str:
+        return f"{self.name}: {self.calories} kcal"
+
+# ================ REAL =====================
+class RecipeRetriever:
+
+    def __init__(self, database):
+        self.database = database
+
+    def search(self, question: str):
+        return self.database.search(question)
+
+class RecipeRequest(BaseModel):
+    name: str
+    calories: int
+    ingredients: list[str]
