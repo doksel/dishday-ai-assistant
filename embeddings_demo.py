@@ -17,10 +17,10 @@ def load_recipes():
 
 def recipe_to_text(recipe):
     return (
-        f"Recipe: {recipe['title']}. "
+        f"Recipe: {recipe['name']}. "
         f"Description: {recipe['description']}. "
         f"Ingredients: {', '.join(recipe['ingredients'])}. "
-        f"Calories: {recipe['calories_per_serving']}."
+        f"Calories: {recipe['calories']}."
     )
 
 
@@ -92,9 +92,9 @@ def main():
     for result in results[:3]:
         recipe = result["recipe"]
 
-        print(f"Recipe: {recipe['title']}")
+        print(f"Recipe: {recipe['name']}")
         print(f"Similarity: {result['score']:.4f}")
-        print(f"Calories: {recipe['calories_per_serving']}")
+        print(f"Calories: {recipe['calories']}")
         print("-" * 40)
 
 
