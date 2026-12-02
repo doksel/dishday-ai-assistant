@@ -1,5 +1,6 @@
 
 import asyncio
+import os
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
 
@@ -18,7 +19,7 @@ async def main():
     #     input="Предложи простой рецепт с курицей и брокколи."
     # )
     response = await client.responses.create(
-        model="qwen3:8b",
+        model=os.environ["OLLAMA_MODEL"],
         instructions="Ты AI-ассистент приложения Dishday. Отвечай на русском языке.",
         input="Предложи простой рецепт с курицей и брокколи."
     )
